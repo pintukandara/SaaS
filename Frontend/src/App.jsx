@@ -39,7 +39,9 @@ function App() {
                 <LandingPage />
               </PublicRoute>
             }
-          />
+          >
+            <Route path="register" element={<Register />} />
+          </Route>
           <Route
             path="/login"
             element={
@@ -48,15 +50,6 @@ function App() {
               </PublicRoute>
             }
           />
-          <Route
-            path="/register"
-            element={
-              <PublicRoute>
-                <Register />
-              </PublicRoute>
-            }
-          />
-
           {/* Protected Routes */}
           <Route
             path="/dashboard"
