@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from django.utils import timezone
 
-from django.db import models
+from django.db import IntegrityError, models, router, transaction
 from django.conf import settings
 import secrets
 
@@ -129,10 +129,28 @@ class Organisation(models.Model):
     
 
     def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.name)
+        if self.slug:
+            return super().save(*args, **kwargs)
 
-        super().save(*args, **kwargs)
+        max_length = self._meta.get_field('slug').max_length
+        base_slug = slugify(self.name)[:max_length].rstrip('-') or 'organisation'
+        using = kwargs.get('using') or router.db_for_write(type(self), instance=self)
+        organisations = type(self).objects.using(using).exclude(pk=self.pk)
+        number = 1
+
+        while True:
+            suffix = '' if number == 1 else f'-{number}'
+            self.slug = base_slug[:max_length - len(suffix)].rstrip('-') + suffix
+            if not organisations.filter(slug=self.slug).exists():
+                try:
+                    # Roll back a competing insert's collision before retrying,
+                    # keeping an enclosing registration transaction usable.
+                    with transaction.atomic(using=using):
+                        return super().save(*args, **kwargs)
+                except IntegrityError:
+                    if not organisations.filter(slug=self.slug).exists():
+                        raise
+            number += 1
     
 class Subscription(models.Model):
         STATUS_CHOICES = [

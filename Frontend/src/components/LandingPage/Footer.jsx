@@ -1,48 +1,39 @@
-import React from 'react'
+import { Link } from "react-router-dom";
+import Brand from "./Brand";
 
-export const Footer = () => {
+export function Footer() {
   return (
-    <>
-    
-     <footer className="bg-gray-900 text-white py-12">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                        <div>
-                            <h3 className="text-xl font-bold mb-4">Prodly</h3>
-                            <p className="text-gray-400">
-                                The ultimate task management solution for modern teams.
-                            </p>
-                        </div>
-                        <div>
-                            <h4 className="font-semibold mb-4">Product</h4>
-                            <ul className="space-y-2 text-gray-400">
-                                <li><a href="#features" className="hover:text-white">Features</a></li>
-                                <li><a href="#pricing" className="hover:text-white">Pricing</a></li>
-                                <li><a href="#" className="hover:text-white">Demo</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="font-semibold mb-4">Company</h4>
-                            <ul className="space-y-2 text-gray-400">
-                                <li><a href="#about" className="hover:text-white">About</a></li>
-                                <li><a href="#" className="hover:text-white">Blog</a></li>
-                                <li><a href="#" className="hover:text-white">Careers</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="font-semibold mb-4">Support</h4>
-                            <ul className="space-y-2 text-gray-400">
-                                <li><a href="#" className="hover:text-white">Help Center</a></li>
-                                <li><a href="#" className="hover:text-white">Contact</a></li>
-                                <li><a href="#" className="hover:text-white">Privacy</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-                        <p>&copy; 2026 Prodly. All rights reserved.</p>
-                    </div>
-                </div>
-            </footer>
-            </>
-  )
+    <footer className="bg-white py-8 max-[641px]:py-7">
+      <div className="mx-auto flex w-full max-w-[1344px] items-center gap-12 px-10 max-[1151px]:px-8 max-[981px]:flex-wrap
+        max-[981px]:gap-[30px] max-[641px]:flex-col max-[641px]:items-start max-[641px]:gap-[23px]
+        max-[641px]:px-5 max-[351px]:px-4">
+        <Brand size="small" />
+        <nav className="flex flex-wrap gap-6" aria-label="Footer">
+          <a className="touch-manipulation text-[13px] font-medium transition-colors duration-[160ms] hover:text-[#6d28d9]
+            focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-[#6d28d9]
+            motion-reduce:transition-none" href="#product">
+            Product
+          </a>
+          <a className="touch-manipulation text-[13px] font-medium transition-colors duration-[160ms] hover:text-[#6d28d9]
+            focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-[#6d28d9]
+            motion-reduce:transition-none" href="#features">
+            Features
+          </a>
+          <a className="touch-manipulation text-[13px] font-medium transition-colors duration-[160ms] hover:text-[#6d28d9]
+            focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-[#6d28d9]
+            motion-reduce:transition-none" href="#pricing">
+            Pricing
+          </a>
+          <Link className="touch-manipulation text-[13px] font-medium transition-colors duration-[160ms] hover:text-[#6d28d9]
+            focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-[#6d28d9]
+            motion-reduce:transition-none" to="/login">
+            Sign in
+          </Link>
+        </nav>
+        <p className="ml-auto text-[12px] text-[#5d6574] max-[981px]:ml-0 max-[641px]:text-[11px]">
+          © {new Date().getFullYear()} Prodly. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
 }

@@ -1,5 +1,5 @@
 from datetime import datetime
-
+from django.db import transaction
 from rest_framework import serializers
 from .models import CustomUser
 from subscription.models import (
@@ -9,7 +9,6 @@ from subscription.models import (
     SubscriptionPlan,
     Invitation,
 )
-from django.utils.text import slugify
 from datetime import timedelta
 from django.utils import timezone
 
@@ -80,7 +79,10 @@ class RegisterSerializer(serializers.ModelSerializer):
         style={"input_type": "password"},
         label="Confirm Password",
     )
-    organisation_name = serializers.CharField(write_only=True, required=True)
+    organisation_name = serializers.CharField(
+        write_only=True, required=True,
+        max_length=Organisation._meta.get_field('name').max_length,
+    )
 
     class Meta:
         model = CustomUser  # type: ignore[assignment]
@@ -111,6 +113,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             )
         return attrs
 
+    @transaction.atomic
     def create(self, validated_data):
         validated_data.pop("password2")
         org_name = validated_data.pop("organisation_name")
@@ -124,11 +127,8 @@ class RegisterSerializer(serializers.ModelSerializer):
             role="admin",
         )
 
-        base_slug = slugify(org_name)
-        slug = base_slug
-
         org = Organisation.objects.create(
-            name=org_name, slug=slug, owner=user, email=user.email
+            name=org_name, owner=user, email=user.email
         )
 
         user.current_organisation = org

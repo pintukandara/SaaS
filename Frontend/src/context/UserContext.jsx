@@ -23,12 +23,15 @@ export const UserProvider = ({ children }) => {
         try {
             const response = await api.get('/auth/me/');
             setUser(response.data);
+            return true
         } catch (err) {
             console.error('Failed to fetch user data', err);
             // If token is invalid, clear storage and redirect
             localStorage.removeItem('access_token');
             localStorage.removeItem('refresh_token');
+            setUser(null)
             navigate('/login');
+            return false
         } finally {
             setLoading(false);
         }
@@ -39,7 +42,7 @@ export const UserProvider = ({ children }) => {
     };
 
     const refreshUser = () => {
-        fetchUser();
+        return fetchUser();
     };
 
     const value = {
@@ -47,6 +50,7 @@ export const UserProvider = ({ children }) => {
         loading,
         updateUser,
         refreshUser,
+        fetchUser
     };
 
     return (

@@ -10,45 +10,37 @@ __pycache__/
 env/
 venv/
 myenv/
+.venv/
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build output and dependencies
 dist/
 build/
+node_modules/
 
 # Django
 *.log
 db.sqlite3
 db.sqlite3-journal
-/media
-/static
-/staticfiles
+media/
+staticfiles/
+/Backend/employee_tasks_saas/static/
 
-# IDE
+# Editor settings and local workspace state
 .vscode/
 .idea/
+.obsidian/
 *.swp
 *.swo
 *~
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Logs
+# Logs and generated reports
 logs/
-*.log
-# Python
-__pycache__/
-*.pyc
-myenv/
-venv/
-.env
-
-# Node
-node_modules/
-
-# Django
-media/
-staticfiles/
+/Backend/employee_tasks_saas/postman/results.json
+/Frontend/.taste-skill/before/
 
 # OS
 .DS_Store
